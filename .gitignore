@@ -19,3 +19,8 @@ node_modules/
 
 # local-only reference material
 _reference/
+
+# Segreti e file locali di Claude, mai nei commit
+.env
+.claude/settings.local.json
+CLAUDE.local.md
