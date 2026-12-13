@@ -133,6 +133,8 @@ does not end up beside the first, and read it when the user asks what is active.
 - When a trip's dates move, the fire times are re-derived and the tasks updated with `update_trigger`,
   which keeps the task identity and its run history. Delete and recreate only when the task has to change
   family.
+- When a trip is **cancelled**, its tasks are deleted at once, the same day, not left to fire against a
+  trip that no longer exists. The Travel page stays, marked cancelled, as `trip-itinerary` describes.
 - A `last_run` that comes back FAILED repeatedly means the task is not doing its job. Open it, read what it
   fired into, and fix the prompt, the approval setting or the page id it names. A task that fails silently
   every month is worse than no task, because it looks like coverage.

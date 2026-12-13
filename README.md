@@ -1,6 +1,6 @@
 # Travel OS
 
-![version](https://img.shields.io/badge/version-1.6-blue)
+![version](https://img.shields.io/badge/version-1.7-blue)
 
 Six skills that manage the Notion **Travels & City** database. The database already exists and is correct. Travel OS does not redesign it, it keeps it filled, current and usable.
 
@@ -41,6 +41,13 @@ Beside them, `knowledge/templates/` holds the canonical specification of each of
 ```
 
 Needs the Notion connector. `trip-itinerary` and `pre-departure-check` also need Spark or Gmail, and Google Calendar. `travel-scheduler` needs the trigger tools of the `claude-code-remote` MCP server, and nothing else. `SETUP.md` has the whole matrix, the Drive folder convention, what to do on first use and how to verify that every connector actually responds.
+
+## What's new in 1.7
+
+- **Every calendar, work included.** `trip-itinerary` and `pre-departure-check` read every calendar the account sees; a free/busy work calendar still yields conflicts, converted to local time.
+- **Work and time zones on the page.** A `Fuso orario e giornata tipo` block with the offsets, the typical day, every work slot in local time and the night ones flagged with an alternative.
+- **`Prima di partire` with deadlines.** The pre-departure to-do derived from the bookings: entry forms, check-in windows, free cancellation dates, reservations, cards, work handover, home commitments.
+- **Cancelled trips.** A procedure: bookings with their deadlines, refund or credit drafts never sent without a yes, tasks deleted, page kept and marked cancelled.
 
 ## What's new in 1.6
 

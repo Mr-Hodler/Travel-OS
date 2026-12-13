@@ -7,11 +7,11 @@ The Travel template is the specification and `knowledge/page-standard.md` requir
 1. **DA RISOLVERE**, red callout, above section 1. Open items only, one action each.
 2. **Voli e transfer.** One row per leg. Carrier, flight number, PNR, route with terminals, date, departure and arrival local times, baggage, price, who paid.
 3. **Alloggi.** One row per stay. Property, full address, check-in with time, check-out with time, access method and code, host contact, price, cancellation deadline.
-4. **Eventi e impegni fissi.** The single chronological table. Every fixed commitment for the whole trip in one place, across every city, in time order.
+4. **Eventi e impegni fissi.** The single chronological table. Every fixed commitment for the whole trip in one place, across every city, in time order, work slots included with their local time. When the trip changes time zone or he works during it, followed by the `Fuso orario e giornata tipo` block described in the skill.
 5. **Giorno per giorno**, G1 to Gn. One block per day, no gaps.
 6. **Giorno libero**, only if the trip has one.
 7. **Logistica per città.** Per city: airport to centre, local transport and ticket prices, the SIM or connectivity note, the gym with its day pass price, anything that differs from the City page because of these specific dates.
-8. **Checklist.** What to carry, what to do before leaving, what to do on arrival.
+8. **Checklist.** `Prima di partire` first, the to-do with a deadline on every item as the skill specifies, then what to carry and what to do on arrival.
 9. **Costi.** The cost table and the split.
 
 ## The chronological table

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.7
+
+**Where this release comes from.** A trip to Phuket was planned end to end and then cancelled. The plan worked, and it showed what the skills were not asking for. The work calendar was a separate calendar shared as free/busy only, and it was where every conflict sat: untitled slots at 18:00 home time that became midnight at the destination, one of them inside the return flight. The skill said "Google Calendar" and a careful run read the primary one. The to-do before departure was assembled by hand from the bookings: the arrival card that opens 72 hours out, the check-in windows, the last day of free cancellation on the flat, the camp whose terms exclude any refund. And when the trip was cancelled there was no procedure, only judgement.
+
+**Every calendar, not one.** `trip-itinerary` and `pre-departure-check` now list the calendars and read all of them. A free/busy block is a commitment: it is converted to local time with the organiser's time zone, and a slot in the night or inside a flight is flagged with one concrete alternative. Recurring home commitments are listed once as `assente`. An event the calendar does not explain is asked about, not guessed.
+
+**Work and time zones on the page.** When the trip changes time zone or he works during it, the page carries `Fuso orario e giornata tipo`: the offsets, the typical day with local and home time side by side, and the daily work target he stated, kept on activity days by moving the hours rather than dropping them.
+
+**`Prima di partire`, with a deadline on every item.** Derived from the bookings: entry requirements and the window to file them, check-in per leg, free cancellation and refund policy of every booking, reservations that book up, the card that works there, the licence only if he drives, the work handover, the home commitments to cancel, the gear the activities need. Anything due within seven days also goes in DA RISOLVERE, which gains deadlines as a category of its own.
+
+**Cancelled trips.** A procedure in `trip-itinerary`: list the bookings with their deadlines, draft the refund or credit requests and never send them without a yes, delete the trip's tasks through `travel-scheduler` the same day, remove calendar blocks only with a yes, and keep the Travel page with a grey callout instead of deleting it.
+
+Also: activity platforms (GetYourGuide, Klook, Viator) and gym or camp booking systems among the senders to query, and `travel-db-audit` gains the finding for a future trip without `Prima di partire` or without converted work slots.
+
 ## 1.6
 
 **Where this release comes from.** The reader went through the Warsaw page and said two things. The first

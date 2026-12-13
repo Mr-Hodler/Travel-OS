@@ -14,7 +14,7 @@ How the factual layer of a Travel page is gathered. Read with `knowledge/researc
 
 ## Senders that are already known to matter
 
-Navan, Trip.com, Airbnb, Booking, the operating airline, the event organiser, the hotel itself when it writes directly. Query each by `from:` rather than hoping a keyword search surfaces it: a confirmation whose subject is a reference number matches nothing useful.
+Navan, Trip.com, Airbnb, Booking, the operating airline, the event organiser, the hotel itself when it writes directly, GetYourGuide, Klook and Viator for activities, and the booking system of any gym or training camp. An activity confirmation carries a pickup point and time that belong in the chronological table, and sometimes a question from the operator, a room number for example, that needs an answer before the day. Query each by `from:` rather than hoping a keyword search surfaces it: a confirmation whose subject is a reference number matches nothing useful.
 
 Run every query on all four accounts. A leg missing from the page is almost always a confirmation that landed in the account nobody checked.
 

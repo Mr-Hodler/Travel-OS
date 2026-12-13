@@ -37,6 +37,7 @@ Not for: building the page in the first place, which is `trip-itinerary`. If no 
 - **Online check-in.** Done or not done, per leg. If the window has opened and it is not done, that is a blocking item with a deadline, because seat and baggage cost more at the desk.
 - **Bookings that were missing.** The transfer, the return leg, the last night, the restaurant that needed a reservation. Search the inbox again: half of these were booked and the page never got updated.
 - **Access codes.** Lockbox code, door code, wifi, building entry. A code promised in a message and never sent is the item that ruins an arrival at 01:20.
+- **Deadlines.** Every item of the `Prima di partire` list and every last day of free cancellation that falls before departure: closed, still open, or passed. A deadline that passed while the item was open is reported as such, because the option it protected is gone.
 - **Transfers.** Airport to accommodation at both ends, in both directions, at the actual arrival time. A public transport link that does not run at 01:20 is the same as no transfer.
 
 An item the page listed as open and that is now closed gets marked closed with the evidence, the booking reference or the message it came from. An item still open with no action left available gets restated as a constraint rather than a task.
@@ -57,6 +58,8 @@ Everything in `references/live-checks.md`, checked at the source rather than rec
 Other people add meetings. Re-run the calendar over the trip dates plus a day either side and compare against the chronological table on the page. Anything new that lands during a flight, during a transfer, or in a slot the page had marked as committed elsewhere is a conflict, and it is a conflict that did not exist when the page was written, which is exactly why it has to be looked for now.
 
 Recurring commitments count. A weekly call that was harmless in the office is a conflict on a travel day.
+
+Read **every calendar** the account sees, not only the primary one: a work calendar shared as free/busy only shows untitled busy blocks, and each of them is a commitment. Convert every block to the local time of where he will be, using the organiser's time zone. A slot between 23:00 and 06:00 local, or inside a flight or a transfer, is flagged with one concrete alternative time to propose.
 
 ## Step 4. Output
 
