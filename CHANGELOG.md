@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8
+
+**Where this release comes from.** The monthly audit arrives on a phone, and its table broke there: five columns, links and long problem cells wrapped into a block nobody could scan. The other systems had already solved this with one chat standard.
+
+**New shared standard** `knowledge/chat-report-style.md`, the same as Founder OS and RealEstate OS: one H1 with a two line dashboard, `---` before every H2, H3 for groups, the item line `n. **Oggetto** · Verbo… · *perché*`, emoji only on H1 and H2, no loose lines, no tables, no links. Opt in: it applies only where a skill cites it.
+
+**`travel-db-audit` cites it.** Alta in `🔴 Urgenti` by page type, Media in one block per database grouped by the skill that fixes them, the safe fixes in `🧹 Pulizia`, Bassa and Da verificare in `📝 Note` on demand. A clean run is the title and the dashboard, nothing else. `references/report-template.md` rewritten as the worked example.
+
 ## 1.7
 
 **Where this release comes from.** A trip to Phuket was planned end to end and then cancelled. The plan worked, and it showed what the skills were not asking for. The work calendar was a separate calendar shared as free/busy only, and it was where every conflict sat: untitled slots at 18:00 home time that became midnight at the destination, one of them inside the return flight. The skill said "Google Calendar" and a careful run read the primary one. The to-do before departure was assembled by hand from the bookings: the arrival card that opens 72 hours out, the check-in windows, the last day of free cancellation on the flat, the camp whose terms exclude any refund. And when the trip was cancelled there was no procedure, only judgement.

@@ -1,6 +1,6 @@
 # Travel OS
 
-![version](https://img.shields.io/badge/version-1.7-blue)
+![version](https://img.shields.io/badge/version-1.8-blue)
 
 Six skills that manage the Notion **Travels & City** database. The database already exists and is correct. Travel OS does not redesign it, it keeps it filled, current and usable.
 
@@ -41,6 +41,10 @@ Beside them, `knowledge/templates/` holds the canonical specification of each of
 ```
 
 Needs the Notion connector. `trip-itinerary` and `pre-departure-check` also need Spark or Gmail, and Google Calendar. `travel-scheduler` needs the trigger tools of the `claude-code-remote` MCP server, and nothing else. `SETUP.md` has the whole matrix, the Drive folder convention, what to do on first use and how to verify that every connector actually responds.
+
+## What's new in 1.8
+
+- **The audit reports in chat like the rest of the system.** `travel-db-audit` drops the table and follows `knowledge/chat-report-style.md`, the same chat standard as Founder OS and RealEstate OS: a title, a two line dashboard, urgent first, one block per database, numbered actions.
 
 ## What's new in 1.7
 

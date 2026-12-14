@@ -1,50 +1,97 @@
 # Report shape
 
-Italian, no em dashes, no en dashes. Two forms only: the clean form and the findings form. Nothing in
-between, and never a preamble about what was checked before the reader knows whether anything is wrong.
+The look is `knowledge/chat-report-style.md`; this file fixes the content of each block and the three forms
+a run can end in. Italian, no em dashes, no en dashes, no tables, no links, no page identifiers. Never a
+preamble before the H1 and never a comment after the last block.
 
 ## Clean run
 
-One line, and stop.
+```
+# ✈️ Travel DB · venerdì 1 gennaio
+
+> Pulito · nessuna Alta o Media · 52 pagine elencate · 6 aperte
+> Prima cosa: niente
+```
+
+## Stopped run
+
+The skill is missing or Notion does not answer.
 
 ```
-Audit Travels & City, <data>: nessun problema. <N> pagine elencate, <M> aperte.
+# ✈️ Travel DB · venerdì 1 gennaio
+
+> Run fermo: Notion non risponde
+> Prima cosa: ricollega Notion e rilancia l'audit
 ```
 
 ## Findings run
 
 ```
-# Audit Travels & City, <data>
+# ✈️ Travel DB · venerdì 1 gennaio
 
-<N> problemi: <n> alta, <n> media, <n> bassa. Pagine elencate <N>, aperte <M>.
+> 🔴 **2 alta** · 4 media · 1 corrette · 52 pagine elencate · 9 aperte
+> Prima cosa: compila Prima di partire su El Salvador.
 
-| Pagina | Tipo | Problema | Gravità | Azione consigliata |
-| --- | --- | --- | --- | --- |
-| [Krakow](url) | City | placeholder `[Hotel 1]` e `[Club 1]` nella sezione 6, tre celle vuote in sezione 8 | Alta | completare con nation-city-pages, viaggio il 14/03 |
-| [Poland 🇵🇱](url) | Nation | governo non aggiornato, footer 2024-11 | Alta | verificare chi governa e aggiornare sezione politica |
-| [Belgrade](url) | City | relazione `Nation` vuota | Alta | corretto: impostata su Serbia 🇷🇸 |
-| [Vietnam 2025](url) | Travel | `Dates` chiuse da 210 giorni | Bassa | archiviare, decisione dell'utente |
-| [Dubai & Emirates](url) | City | corpo 106.835 caratteri su un tetto di 42.000, sezione 7 da 18.074, una cella da 1.470 | Media | comprimere con travel-db-repair, nessun dato va perso |
-| [Poland 🇵🇱](url) | Nation | toggle `Storia del paese` da 11.003 caratteri su un tetto di 3.500, e collocato sopra la sezione 1 invece che dentro | Media | comprimere e annidare dentro la sezione 1 con travel-db-repair |
+---
 
-## Correzioni applicate
-- Belgrade: impostata la relazione `Nation` su Serbia 🇷🇸, unica corrispondenza.
+## 🔴 Urgenti
 
-## Da verificare
-- Krakow: prezzo del day pass in sezione palestre, footer di 14 mesi, non verificato in questo giro.
+### Travel
+
+1. **El Salvador e Cabarete** · Compila Prima di partire con trip-itinerary · *parte il 20/01, nessuna scadenza in lista*
+
+### Nations
+
+2. **Poland 🇵🇱** · Verifica chi governa e aggiorna la sezione politica · *footer 2024-11, viaggio il 14/03*
+
+---
+
+## 🟦 Travel · 1 media
+
+### trip-itinerary
+
+3. **Varsavia** · Sposta date e volo sulla pagina Travel · *dato di viaggio sulla pagina City*
+
+---
+
+## 🟩 City · 2 media
+
+### nation-city-pages
+
+4. **Cracovia** · Completa le sezioni 6 e 8 · *placeholder [Hotel 1] e [Club 1], tre celle vuote*
+
+### travel-db-repair
+
+5. **Dubai** · Comprimi il corpo, nessun dato va perso · *106.835 caratteri su 42.000, sezione 7 da 18.074*
+
+---
+
+## 🟨 Nations · 1 media
+
+### travel-db-repair
+
+6. **Poland 🇵🇱** · Annida il toggle Storia del paese dentro la sezione 1 · *11.003 caratteri su 3.500, sopra la sezione 1*
+
+---
+
+## 🧹 Pulizia · 1 correzioni sicure
+
+### Belgrado · relazione Nation impostata su Serbia, unica corrispondenza
 ```
 
-## Rules the table obeys
+On demand, a `## 📝 Note` block closes the report with `### Bassa` and `### Da verificare`, numbered on.
 
-- Ordered by `Gravità`, then by how soon a trip depends on the page. An Alta on a page nobody travels to in
+## Rules the blocks obey
+
+- Ordered by severity, then by how soon a trip depends on the page. An Alta on a page nobody travels to in
   the next three months sits below an Alta on next week's destination.
-- `Problema` names the token, the field or the section. "Incompleta" is not a finding, `placeholder [Hotel 1]
-  in sezione 6` is.
-- A density finding carries **the measured number against the cap** and names the longest section, so
-  `corpo 106.835 caratteri su un tetto di 42.000, sezione 7 da 18.074`. The word `lunga` is not a finding.
-- `Azione consigliata` is one imperative line and names who does it: `nation-city-pages` in enrichment mode,
-  `trip-itinerary`, or the user.
-- A fix applied automatically appears in the table with `corretto:` and again under `Correzioni applicate`.
-  A change that is not in the report did not happen.
+- The reason names the token, the field or the section. "Incompleta" is not a finding, `placeholder [Hotel
+  1] in sezione 6` is.
+- A density finding carries **the measured number against the cap** and names the longest section. The
+  word `lunga` is not a finding.
+- The action starts with its verb and names who does it: `nation-city-pages` in enrichment mode,
+  `trip-itinerary`, `travel-db-repair`, or Clem.
+- A fix applied automatically appears under `🧹 Pulizia` and is counted in the dashboard. A change that is
+  not in the report did not happen.
 - `Da verificare` collects every suspicion the run did not confirm, with the age that raised it. It is the
-  agenda for the next run, so it is never left out to make the report look shorter.
+  agenda for the next run, so on demand it is never left out to make the report look shorter.

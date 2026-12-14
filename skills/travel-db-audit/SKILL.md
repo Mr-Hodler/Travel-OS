@@ -7,8 +7,8 @@ description: >-
   quando dovrebbero essere una, pagine duplicate e itinerari passati archiviabili. Usala quando l'utente
   dice "audit del database viaggi", "controlla le pagine viaggio", "cosa è incompleto", "quali pagine sono
   stale", "il database è a posto", "fai un giro di controllo", oppure in inglese "travel db audit", "check
-  the travel pages", "what is incomplete", "which pages are stale". Restituisce un report a tabella con
-  pagina, problema, gravità e azione consigliata. Non modifica niente senza conferma, tranne le correzioni
+  the travel pages", "what is incomplete", "which pages are stale". Restituisce un report in chat nello stile
+  comune knowledge/chat-report-style.md, con pagina, problema, gravità e azione consigliata. Non modifica niente senza conferma, tranne le correzioni
   meccaniche e sicure, che elenca comunque nel report. Gira anche su schedule, e resta silenziosa quando
   non c'è niente da segnalare.
 ---
@@ -94,15 +94,24 @@ reference pages.
 
 ## Output
 
-A table, ordered by severity and then by the imminence of the trip that depends on the page.
+**How it looks** is fixed by `knowledge/chat-report-style.md`: read it first (H1, dashboard, `---` before
+every H2, H3 inside, the item line, emoji only on H1 and H2, no loose lines, no tables, no links, no
+identifiers). **What goes in each block**, always in this order, with `references/report-template.md` as
+the worked example:
 
-| Column | Contents |
+| Block | Contents |
 | --- | --- |
-| Pagina | name and link |
-| Tipo | Nation, City or Travel |
-| Problema | the specific defect, with the token or the empty field named. "Incompleta" is not a finding, and neither is "lunga": a density finding carries the measured number against the cap and the longest section by name |
-| Gravità | Alta, Media, Bassa |
-| Azione consigliata | one imperative line, with the skill that does it |
+| H1 | `# ✈️ Travel DB · <giorno> <data>` |
+| Dashboard | the counts by severity, the safe fixes applied, pages listed and pages opened; then `Prima cosa:` with the one action that matters most |
+| `## 🔴 Urgenti` | every Alta, the trips leaving within 90 days first; one H3 per page type (`### Travel`, `### City`, `### Nations`) |
+| `## 🟦 Travel` · `## 🟩 City` · `## 🟨 Nations` | the Media of each database, the count in the H2; inside, one H3 per skill that does the fix (`### trip-itinerary`, `### nation-city-pages`, `### travel-db-repair`, `### Clem` for what only he decides) |
+| `## 🧹 Pulizia` | the safe fixes already applied, the count in the H2, one H3 per page with what changed after ` · `. Facts, not actions, so not numbered |
+| `## 📝 Note` | on demand runs only: `### Bassa` and `### Da verificare`, each a numbered action |
+
+The item is the style's line, mapped to the audit: `n. **<Nome pagina>** · <verbo e cosa fare, con la skill>
+· *<il problema con il token, il campo o il numero contro il tetto, e la data del viaggio se c'è>*`. One
+numbering across the whole report, so the reader answers by number. Empty blocks are left out. Ordered by
+severity, then by how soon a trip depends on the page.
 
 Severity, fixed so two runs agree: **Alta** is anything that will mislead on a trip inside the next 90 days,
 or a broken relation that hides a page from the trip that needs it. **Media** is incomplete or stale with
@@ -134,8 +143,8 @@ Fit for a schedule: monthly, plus seven days before the start date of any Travel
 
 - **No memory.** The run derives everything from the database each time. It does not rely on a stored
   previous report and it does not ask for one.
-- **Silent when clean.** No findings means one line, in Italian, and nothing else. No table, no summary of
-  what was checked, no notification. A monthly audit that always says something is an audit nobody reads
+- **Silent when clean.** No findings means the H1 and the two line dashboard, `Pulito` and `Prima cosa:
+  niente`, and nothing else. No blocks, no summary of what was checked, no notification. A monthly audit that always says something is an audit nobody reads
   after the third month.
 - **Alta and Media only** in unattended mode. Bassa findings are noise without a person present to say
   whether they matter, and they are still there on the next on demand run.
